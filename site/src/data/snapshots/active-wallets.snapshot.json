@@ -3,10 +3,10 @@
   "dashboardId": "active-wallets",
   "title": "Monthly Active Wallets",
   "subtitle": "Participants per month based on transaction senders and recipients on the Terra Classic L1.",
-  "generatedAt": "2026-11-05",
+  "generatedAt": "2026-12-17",
   "coverage": {
     "start": "2022-06-30",
-    "end": "2026-10-31",
+    "end": "2026-11-30",
     "cadence": "monthly"
   },
   "sources": [
@@ -255,6 +255,10 @@
           {
             "periodEnd": "2026-10-31",
             "v": 18696
+          },
+          {
+            "periodEnd": "2026-11-30",
+            "v": 17945
           }
         ]
       },
@@ -279,12 +283,12 @@
       {
         "id": "kpi.mawTotal",
         "label": "Monthly active wallets",
-        "value": 18696,
+        "value": 17945,
         "unit": "count",
         "scale": 1,
-        "asOf": "2026-10-31",
+        "asOf": "2026-11-30",
         "delta": {
-          "value": -0.036934013290063405,
+          "value": -0.040169020111253784,
           "unit": "percent",
           "vs": "prev_period"
         },
@@ -296,7 +300,7 @@
         "value": null,
         "unit": "count",
         "scale": 1,
-        "asOf": "2026-10-31",
+        "asOf": "2026-11-30",
         "delta": null,
         "note": "Not available in dataset"
       },
@@ -306,7 +310,7 @@
         "value": null,
         "unit": "count",
         "scale": 1,
-        "asOf": "2026-10-31",
+        "asOf": "2026-11-30",
         "delta": null,
         "note": "Not available in dataset"
       },
@@ -316,27 +320,27 @@
         "value": null,
         "unit": "percent",
         "scale": 1,
-        "asOf": "2026-10-31",
+        "asOf": "2026-11-30",
         "delta": null,
         "note": "Not available in dataset"
       }
     ],
     "insights": {
       "highlights": [
-        "Activity is down -96.3% from the peak (peak: Aug 22, 498,729).",
-        "Over the last 12 months, the trend slope is 228 wallets/month (smoothed).",
-        "The latest month shows decline with MoM change of -3.7%.",
-        "Year-over-year change is -57.8% (vs Oct 25).",
-        "The network spent 15 months below 25,000 active wallets."
+        "Activity is down -96.4% from the peak (peak: Aug 22, 498,729).",
+        "Over the last 12 months, the trend slope is -14 wallets/month (smoothed).",
+        "The latest month shows decline with MoM change of -4.0%.",
+        "Year-over-year change is -2.5% (vs Nov 25).",
+        "The network spent 16 months below 25,000 active wallets."
       ],
       "kpiSnapshot": [
         {
           "id": "kpi.currentMonth",
           "label": "Current month",
-          "value": 18696,
+          "value": 17945,
           "unit": "count",
-          "asOf": "2026-10-31",
-          "note": "Oct 26"
+          "asOf": "2026-11-30",
+          "note": "Nov 26"
         },
         {
           "id": "kpi.allTimePeak",
@@ -349,33 +353,33 @@
         {
           "id": "kpi.drawdown",
           "label": "Drawdown from peak",
-          "value": -0.9625127073019616,
+          "value": -0.9640185351162656,
           "unit": "percent",
-          "asOf": "2026-10-31",
+          "asOf": "2026-11-30",
           "note": "Current vs peak"
         },
         {
           "id": "kpi.roll12Avg",
           "label": "12M rolling average",
-          "value": 21072,
+          "value": 21032.916666666668,
           "unit": "count",
-          "asOf": "2026-10-31",
+          "asOf": "2026-11-30",
           "note": "Last 12 months"
         },
         {
           "id": "kpi.trendSlope",
           "label": "12M trend slope",
-          "value": 227.5174825174825,
+          "value": -13.569930069930058,
           "unit": "count",
-          "asOf": "2026-10-31",
+          "asOf": "2026-11-30",
           "note": "wallets / month"
         },
         {
           "id": "kpi.stability",
           "label": "12M stability",
-          "value": 0.20270169147021663,
+          "value": 0.2043243799558579,
           "unit": "percent",
-          "asOf": "2026-10-31",
+          "asOf": "2026-11-30",
           "note": "stdev / mean"
         }
       ]
@@ -456,11 +460,11 @@
           },
           {
             "year": "2026",
-            "avgMonthly": 20907.7,
-            "median": 20777.5,
-            "yoy": -0.18791908075740404,
-            "volatility": 4394.287360881171,
-            "cv": 0.210175550676601
+            "avgMonthly": 20638.363636363636,
+            "median": 19413,
+            "yoy": -0.1983804381409171,
+            "volatility": 4275.482349667,
+            "cv": 0.2071618867173093
           }
         ]
       },
@@ -625,10 +629,10 @@
           },
           {
             "quarter": "2026 Q4",
-            "avg": 18696,
-            "qoq": -0.1756734909833776,
+            "avg": 18320.5,
+            "qoq": -0.19222968504284177,
             "bestMonth": "Oct 26 (18,696)",
-            "worstMonth": "Oct 26 (18,696)"
+            "worstMonth": "Nov 26 (17,945)"
           }
         ]
       }
@@ -670,12 +674,12 @@
           "value": 17078
         },
         {
-          "label": "Nov 25",
-          "value": 18414
+          "label": "Nov 26",
+          "value": 17945
         },
         {
-          "label": "Oct 26",
-          "value": 18696
+          "label": "Nov 25",
+          "value": 18414
         }
       ],
       "largestMoMIncrease": {
@@ -689,9 +693,9 @@
         "pct": -0.5686076414401176
       },
       "drawdownRecovery": {
-        "drawdownPct": -0.9625127073019616,
+        "drawdownPct": -0.9640185351162656,
         "from": "2022-08-31",
-        "to": "2026-10-31",
+        "to": "2026-11-30",
         "recovered": false
       }
     },
@@ -700,19 +704,19 @@
         {
           "threshold": 50000,
           "firstReached": "2023-05-31",
-          "lastSeen": "2026-10-31"
+          "lastSeen": "2026-11-30"
         },
         {
           "threshold": 25000,
           "firstReached": "2025-03-31",
-          "lastSeen": "2026-10-31"
+          "lastSeen": "2026-11-30"
         }
       ]
     },
     "method": {
       "source": "Terra Classic FCD and archival RPC endpoints",
       "metricDefinition": "Monthly Active Wallets = unique addresses observed participating in on-chain transactions in that month.",
-      "dataWindow": "Jun 22 → Oct 26",
+      "dataWindow": "Jun 22 → Nov 26",
       "notes": [
         "Snapshot compiled from the monthly active-wallet scan results.",
         "Months without a numeric scan result are excluded from the series."
