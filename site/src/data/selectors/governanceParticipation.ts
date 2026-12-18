@@ -1,4 +1,5 @@
-import { getParticipationRaw, type GovernanceWindowId } from "../governanceRaw";
+import type { GovernanceWindowId } from "../governanceRaw";
+import windows from "../../generated/participation.json";
 
 type KpiId =
   | "kpi.avgYesVotes"
@@ -55,14 +56,14 @@ function isoDateFromMonthIndex(index: number) {
 }
 
 export function selectGovernanceParticipation(windowId: GovernanceWindowId) {
-  const raw = getParticipationRaw(windowId);
+  const raw = windows[windowId];
   const payload = raw.payload;
   const metricCards = payload.kpis.metric_cards ?? [];
   const tableRows = payload.tables.validators_over_60_non_participation ?? [];
-  const chartSeries = payload.data?.chartSeries ?? payload.charts;
+  const chartSeries = payload.chartSeries;
   const seriesSource = chartSeries.nonParticipationDistribution;
 
-  const asOf = raw.exported_at.slice(0, 10);
+  const asOf = raw.fetchedAt.slice(0, 10);
 
   const kpiGrid = KPI_MAP.map((kpi, index) => ({
     id: kpi.id,

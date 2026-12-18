@@ -1,3 +1,4 @@
+import { useFilter } from "../hooks/useFilter";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Card from "../components/Card";
 import CmcRankingInsights from "../components/CmcRankingInsights";
@@ -6,6 +7,9 @@ import TimeSeriesChart from "../components/charts/TimeSeriesChart";
 import PageHeader from "../components/PageHeader";
 import { formatDelta, formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { cmcRankingSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/cmc-ranking.snapshot.json";
+
 import { selectCmcRanking, type CmcRankingMode } from "../data/selectors";
 import useViewportWidth from "../hooks/useViewportWidth";
 
@@ -39,10 +43,12 @@ function buildMonthlyTicks(points: Array<{ t?: string; periodEnd?: string }>) {
   return ticks;
 }
 
+const result = getSnapshot("cmc-ranking", cmcRankingSnapshotSchema, raw);
+
 export default function CmcRanking() {
-  const { data: snapshot, error } = getSnapshot("cmc-ranking");
-  const [windowId, setWindowId] = useState("all");
-  const [mode, setMode] = useState<CmcRankingMode>("snapshots");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<string>("window", "all", raw.timeWindows.map(item => item.id));
+  const [mode, setMode] = useFilter<CmcRankingMode>("mode", "snapshots", ["snapshots", "monthly"]);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | null>(null);
   const viewportWidth = useViewportWidth();

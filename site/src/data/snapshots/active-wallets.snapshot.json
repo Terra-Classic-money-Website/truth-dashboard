@@ -327,20 +327,20 @@
     ],
     "insights": {
       "highlights": [
-        "Activity is down -96.4% from the peak (peak: Aug 22, 498,729).",
+        "Activity is down -96.4% from the peak (peak: Aug 2022, 498,729).",
         "Over the last 12 months, the trend slope is -14 wallets/month (smoothed).",
         "The latest month shows decline with MoM change of -4.0%.",
-        "Year-over-year change is -2.5% (vs Nov 25).",
+        "Year-over-year change is -2.5% (vs Nov 2025).",
         "The network spent 16 months below 25,000 active wallets."
       ],
       "kpiSnapshot": [
         {
           "id": "kpi.currentMonth",
-          "label": "Current month",
+          "label": "Latest observed month",
           "value": 17945,
           "unit": "count",
           "asOf": "2026-11-30",
-          "note": "Nov 26"
+          "note": "Nov 2026"
         },
         {
           "id": "kpi.allTimePeak",
@@ -348,7 +348,7 @@
           "value": 498729,
           "unit": "count",
           "asOf": "2022-08-31",
-          "note": "Aug 22"
+          "note": "Aug 2022"
         },
         {
           "id": "kpi.drawdown",
@@ -356,7 +356,7 @@
           "value": -0.9640185351162656,
           "unit": "percent",
           "asOf": "2026-11-30",
-          "note": "Current vs peak"
+          "note": "Latest vs peak"
         },
         {
           "id": "kpi.roll12Avg",
@@ -505,134 +505,134 @@
             "quarter": "2022 Q2",
             "avg": 212151,
             "qoq": 0,
-            "bestMonth": "Jun 22 (212,151)",
-            "worstMonth": "Jun 22 (212,151)"
+            "bestMonth": "Jun 2022 (212,151)",
+            "worstMonth": "Jun 2022 (212,151)"
           },
           {
             "quarter": "2022 Q3",
             "avg": 417743.3333333333,
             "qoq": 0.9690849127901038,
-            "bestMonth": "Aug 22 (498,729)",
-            "worstMonth": "Sep 22 (348,416)"
+            "bestMonth": "Aug 2022 (498,729)",
+            "worstMonth": "Sep 2022 (348,416)"
           },
           {
             "quarter": "2022 Q4",
             "avg": 127314,
             "qoq": -0.6952339155621873,
-            "bestMonth": "Oct 22 (150,304)",
-            "worstMonth": "Dec 22 (83,172)"
+            "bestMonth": "Oct 2022 (150,304)",
+            "worstMonth": "Dec 2022 (83,172)"
           },
           {
             "quarter": "2023 Q1",
             "avg": 70062.66666666667,
             "qoq": -0.4496860779908991,
-            "bestMonth": "Jan 23 (75,593)",
-            "worstMonth": "Mar 23 (61,692)"
+            "bestMonth": "Jan 2023 (75,593)",
+            "worstMonth": "Mar 2023 (61,692)"
           },
           {
             "quarter": "2023 Q2",
             "avg": 54903,
             "qoq": -0.21637296134888773,
-            "bestMonth": "Jun 23 (60,942)",
-            "worstMonth": "May 23 (48,282)"
+            "bestMonth": "Jun 2023 (60,942)",
+            "worstMonth": "May 2023 (48,282)"
           },
           {
             "quarter": "2023 Q3",
             "avg": 44303.666666666664,
             "qoq": -0.19305563144697624,
-            "bestMonth": "Jul 23 (52,039)",
-            "worstMonth": "Sep 23 (37,003)"
+            "bestMonth": "Jul 2023 (52,039)",
+            "worstMonth": "Sep 2023 (37,003)"
           },
           {
             "quarter": "2023 Q4",
             "avg": 61409,
             "qoq": 0.38609294941727934,
-            "bestMonth": "Dec 23 (81,772)",
-            "worstMonth": "Oct 23 (40,185)"
+            "bestMonth": "Dec 2023 (81,772)",
+            "worstMonth": "Oct 2023 (40,185)"
           },
           {
             "quarter": "2024 Q1",
             "avg": 63776.666666666664,
             "qoq": 0.038555694876429625,
-            "bestMonth": "Mar 24 (71,191)",
-            "worstMonth": "Feb 24 (59,596)"
+            "bestMonth": "Mar 2024 (71,191)",
+            "worstMonth": "Feb 2024 (59,596)"
           },
           {
             "quarter": "2024 Q2",
             "avg": 41215,
             "qoq": -0.3537605184759316,
-            "bestMonth": "Apr 24 (44,582)",
-            "worstMonth": "Jun 24 (35,730)"
+            "bestMonth": "Apr 2024 (44,582)",
+            "worstMonth": "Jun 2024 (35,730)"
           },
           {
             "quarter": "2024 Q3",
             "avg": 37079.333333333336,
             "qoq": -0.10034372598972863,
-            "bestMonth": "Sep 24 (42,337)",
-            "worstMonth": "Aug 24 (34,272)"
+            "bestMonth": "Sep 2024 (42,337)",
+            "worstMonth": "Aug 2024 (34,272)"
           },
           {
             "quarter": "2024 Q4",
             "avg": 40062,
             "qoq": 0.08044013736313116,
-            "bestMonth": "Dec 24 (47,516)",
-            "worstMonth": "Oct 24 (32,791)"
+            "bestMonth": "Dec 2024 (47,516)",
+            "worstMonth": "Oct 2024 (32,791)"
           },
           {
             "quarter": "2025 Q1",
             "avg": 28465.333333333332,
             "qoq": -0.2894679912801824,
-            "bestMonth": "Jan 25 (31,933)",
-            "worstMonth": "Mar 25 (23,758)"
+            "bestMonth": "Jan 2025 (31,933)",
+            "worstMonth": "Mar 2025 (23,758)"
           },
           {
             "quarter": "2025 Q2",
             "avg": 21496.333333333332,
             "qoq": -0.24482411354161793,
-            "bestMonth": "Apr 25 (23,146)",
-            "worstMonth": "Jun 25 (18,710)"
+            "bestMonth": "Apr 2025 (23,146)",
+            "worstMonth": "Jun 2025 (18,710)"
           },
           {
             "quarter": "2025 Q3",
             "avg": 23645.333333333332,
             "qoq": 0.09997053761106556,
-            "bestMonth": "Jul 25 (25,347)",
-            "worstMonth": "Aug 25 (22,651)"
+            "bestMonth": "Jul 2025 (25,347)",
+            "worstMonth": "Aug 2025 (22,651)"
           },
           {
             "quarter": "2025 Q4",
             "avg": 29376.333333333332,
             "qoq": 0.24237340701477383,
-            "bestMonth": "Oct 25 (44,342)",
-            "worstMonth": "Nov 25 (18,414)"
+            "bestMonth": "Oct 2025 (44,342)",
+            "worstMonth": "Nov 2025 (18,414)"
           },
           {
             "quarter": "2026 Q1",
             "avg": 15953.333333333334,
             "qoq": -0.45693245129299087,
-            "bestMonth": "Feb 26 (17,078)",
-            "worstMonth": "Mar 26 (13,773)"
+            "bestMonth": "Feb 2026 (17,078)",
+            "worstMonth": "Mar 2026 (13,773)"
           },
           {
             "quarter": "2026 Q2",
             "avg": 24826.666666666668,
             "qoq": 0.5562055996656916,
-            "bestMonth": "May 26 (29,341)",
-            "worstMonth": "Jun 26 (22,142)"
+            "bestMonth": "May 2026 (29,341)",
+            "worstMonth": "Jun 2026 (22,142)"
           },
           {
             "quarter": "2026 Q3",
             "avg": 22680.333333333332,
             "qoq": -0.08645273899033312,
-            "bestMonth": "Jul 26 (25,893)",
-            "worstMonth": "Sep 26 (19,413)"
+            "bestMonth": "Jul 2026 (25,893)",
+            "worstMonth": "Sep 2026 (19,413)"
           },
           {
             "quarter": "2026 Q4",
             "avg": 18320.5,
             "qoq": -0.19222968504284177,
-            "bestMonth": "Oct 26 (18,696)",
-            "worstMonth": "Nov 26 (17,945)"
+            "bestMonth": "Oct 2026 (18,696)",
+            "worstMonth": "Nov 2026 (17,945)"
           }
         ]
       }
@@ -640,55 +640,55 @@
     "extremes": {
       "topMonths": [
         {
-          "label": "Aug 22",
+          "label": "Aug 2022",
           "value": 498729
         },
         {
-          "label": "Jul 22",
+          "label": "Jul 2022",
           "value": 406085
         },
         {
-          "label": "Sep 22",
+          "label": "Sep 2022",
           "value": 348416
         },
         {
-          "label": "Jun 22",
+          "label": "Jun 2022",
           "value": 212151
         },
         {
-          "label": "Oct 22",
+          "label": "Oct 2022",
           "value": 150304
         }
       ],
       "bottomMonths": [
         {
-          "label": "Mar 26",
+          "label": "Mar 2026",
           "value": 13773
         },
         {
-          "label": "Jan 26",
+          "label": "Jan 2026",
           "value": 17009
         },
         {
-          "label": "Feb 26",
+          "label": "Feb 2026",
           "value": 17078
         },
         {
-          "label": "Nov 26",
+          "label": "Nov 2026",
           "value": 17945
         },
         {
-          "label": "Nov 25",
+          "label": "Nov 2025",
           "value": 18414
         }
       ],
       "largestMoMIncrease": {
-        "label": "Jul 22",
+        "label": "Jul 2022",
         "abs": 193934,
         "pct": 0.9141319154752983
       },
       "largestMoMDecrease": {
-        "label": "Oct 22",
+        "label": "Oct 2022",
         "abs": -198112,
         "pct": -0.5686076414401176
       },
@@ -716,7 +716,7 @@
     "method": {
       "source": "Terra Classic FCD and archival RPC endpoints",
       "metricDefinition": "Monthly Active Wallets = unique addresses observed participating in on-chain transactions in that month.",
-      "dataWindow": "Jun 22 → Nov 26",
+      "dataWindow": "Jun 2022 → Nov 2026",
       "notes": [
         "Snapshot compiled from the monthly active-wallet scan results.",
         "Months without a numeric scan result are excluded from the series."

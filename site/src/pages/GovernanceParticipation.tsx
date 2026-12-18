@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useFilter } from "../hooks/useFilter";
 import Card from "../components/Card";
 import { formatTableValue, formatValue } from "../data/format";
 import {
@@ -272,7 +272,7 @@ function DonutChart({
 }
 
 export default function GovernanceParticipation() {
-  const [windowId, setWindowId] = useState<GovernanceWindowId>("1y");
+  const [windowId, setWindowId] = useFilter<GovernanceWindowId>("window", "1y", ["1y", "2y"]);
   const view = selectGovernanceParticipation(windowId);
   const viewportWidth = useViewportWidth();
   const isMobile = viewportWidth < 640;
@@ -387,7 +387,7 @@ export default function GovernanceParticipation() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-semibold text-white">{view.table.title}</h2>
-          <span className="text-xs text-slate-500">Table note placeholder</span>
+          <span className="text-xs text-slate-500">More than 60% of proposals missed in the selected window</span>
         </div>
         <div className="section-scroll-x mt-4 rounded-xl border border-slate-800">
           <table className="w-full min-w-[1040px] text-left text-sm">

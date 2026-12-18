@@ -1,3 +1,4 @@
+import { useFilter } from "../hooks/useFilter";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Card from "../components/Card";
 import CmcMostViewedInsights from "../components/CmcMostViewedInsights";
@@ -6,6 +7,9 @@ import TimeSeriesChart from "../components/charts/TimeSeriesChart";
 import PageHeader from "../components/PageHeader";
 import { formatDelta, formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { cmcMostViewedSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/cmc-most-viewed-rank.snapshot.json";
+
 import {
   selectCmcMostViewed,
   type CmcMostViewedMode,
@@ -42,10 +46,12 @@ function buildMonthlyTicks(points: Array<{ t?: string; periodEnd?: string }>) {
   return ticks;
 }
 
+const result = getSnapshot("cmc-most-viewed-rank", cmcMostViewedSnapshotSchema, raw);
+
 export default function CmcMostViewedRank() {
-  const { data: snapshot, error } = getSnapshot("cmc-most-viewed-rank");
-  const [windowId, setWindowId] = useState("all");
-  const [mode, setMode] = useState<CmcMostViewedMode>("snapshots");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<string>("window", "all", raw.timeWindows.map(item => item.id));
+  const [mode, setMode] = useFilter<CmcMostViewedMode>("mode", "snapshots", ["snapshots", "monthly"]);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | null>(null);
   const viewportWidth = useViewportWidth();
@@ -174,7 +180,7 @@ export default function CmcMostViewedRank() {
             {view.chart.latestPointCount > 0 && view.insights.currentEvidence ? (
               <p className="flex items-center gap-2 text-amber-200">
                 <span className="h-2 w-2 rounded-full bg-amber-300" aria-hidden="true" />
-                Latest score · {formatValue({ value: view.insights.currentEvidence.rank, unit: "rank" })}
+                Screenshot rank · {formatValue({ value: view.insights.currentEvidence.rank, unit: "rank" })}
               </p>
             ) : null}
           </div>

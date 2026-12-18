@@ -5,7 +5,7 @@ import type {
   DexVolumeSnapshot,
   TimeWindow,
 } from "../contracts";
-import { formatDateLabel, formatPercentFraction, formatValue } from "../format";
+import { formatPercentFraction, formatValue } from "../format";
 
 export type DexVolumeMode = "daily" | "monthly";
 
@@ -27,7 +27,7 @@ type SummaryGroup = {
 
 const monthFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
-  year: "2-digit",
+  year: "numeric",
   timeZone: "UTC",
 });
 
@@ -56,7 +56,7 @@ function formatQuarterLabel(dateString: string) {
 }
 
 function formatPeriodLabel(date: string, mode: DexVolumeMode) {
-  return formatDateLabel(date, mode);
+  return mode === "daily" ? formatDayLabel(date) : formatMonthLabel(date);
 }
 
 function formatPoint(point: TotalPoint) {

@@ -4,6 +4,12 @@
 
 Dashboard routes use normal URLs; links using the earlier `/#/…` format are translated to the corresponding URL. `src/page-metadata.json` is the source for each dashboard’s canonical URL, title and description. The production build generates a separate HTML entry for each route and creates `dist/sitemap.xml` from the same list. When adding a dashboard, add its route and metadata, then run `npm run build` and `npm run test:routes`.
 
+### Machine-readable publications
+
+Both `npm run dev` and `npm run build` first run `scripts/build-datasets.mjs`. Edit the snapshots and publication mappings there, keeping observation dates separate from compilation dates. The generated inputs under `src/generated/`, `public/data/` and `public/llms.txt` are disposable. Restart the dev server after changing snapshots. For a new route add its publication definition alongside its metadata and component.
+
+The production build renders each default view as HTML using React and a static router. Filters are shareable through the URL and applied by the browser. The static proposals view shows 12 rows and links to the full JSON archive. HTML, JSON-LD, the downloadable files and the sitemap must agree. Run `npm run test:routes` after building. Check the production result with `npm run preview`.
+
 ## Validator activity on Agora
 
 The Governance navigation includes `/#/governance/agora`. It measures public discussion on `agora.terra-classic.io` using an offline snapshot of the current bonded, non-jailed `columbus-5` validator set. The current capture covers all 246 public directory entries/profiles and all 172 topics discoverable through the public latest list; 170 community topics remain after excluding system and site-feedback topics.

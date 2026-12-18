@@ -1,9 +1,13 @@
-import { useMemo, useState } from "react";
+import { useFilter } from "../hooks/useFilter";
+import { useMemo } from "react";
 import Card from "../components/Card";
 import SnapshotErrorPanel from "../components/SnapshotErrorPanel";
 import CommunityPoolBalanceChart from "../components/charts/CommunityPoolBalanceChart";
 import { formatTableValue, formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { communityPoolSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/expenditures.snapshot.json";
+
 import { selectCommunityPool } from "../data/selectors";
 import PageHeader from "../components/PageHeader";
 import useViewportWidth from "../hooks/useViewportWidth";
@@ -43,9 +47,11 @@ function renderPercent(value: number | null, digits = 1) {
   return `${value.toFixed(digits)}%`;
 }
 
+const result = getSnapshot("community-pool", communityPoolSnapshotSchema, raw);
+
 export default function CommunityPool() {
-  const { data: snapshot, error } = getSnapshot("community-pool");
-  const [windowId, setWindowId] = useState<string>("ALL");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<string>("window", "ALL", raw.timeWindows.map(item => item.id));
   const viewportWidth = useViewportWidth();
 
   const view = useMemo(

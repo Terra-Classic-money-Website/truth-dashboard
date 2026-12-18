@@ -1,4 +1,5 @@
-import { getValidatorsRaw, type GovernanceWindowId } from "../governanceRaw";
+import type { GovernanceWindowId } from "../governanceRaw";
+import windows from "../../generated/validators.json";
 
 function asNumber(value: unknown) {
   const num = typeof value === "number" ? value : Number(value ?? 0);
@@ -6,12 +7,12 @@ function asNumber(value: unknown) {
 }
 
 export function selectGovernanceValidators(windowId: GovernanceWindowId) {
-  const raw = getValidatorsRaw(windowId);
-  const rows = raw.payload.rows ?? [];
+  const raw = windows[windowId];
+  const rows = raw.rows;
 
   return {
     header: {
-      title: "Current validators dashboard",
+      title: "Validator snapshot",
       subtitle: "Active validator set from validator.info (offline snapshot).",
     },
     windows: [
@@ -63,6 +64,7 @@ export function selectGovernanceValidators(windowId: GovernanceWindowId) {
         },
       ],
       rows: rows.map((row) => ({
+        operator: row.key,
         rank: asNumber(row.rank),
         validator: String(row.name ?? ""),
         votingPower: asNumber(row.votingPowerShare),

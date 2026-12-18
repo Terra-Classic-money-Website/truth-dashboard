@@ -1,11 +1,14 @@
+import { useFilter, useFlag } from "../hooks/useFilter";
 import { useMemo, useState } from "react";
 import Card from "../components/Card";
 import KpiCard from "../components/KpiCard";
 import PageHeader from "../components/PageHeader";
 import SnapshotErrorPanel from "../components/SnapshotErrorPanel";
 import { getSnapshot } from "../data/loadSnapshot";
+import { agoraActivitySnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/agora-activity.snapshot.json";
+
 import { AGORA_WINDOWS, deriveAgoraActivity, type AgoraWindow } from "../data/selectors/agoraActivity";
-import "./agora-activity.css";
 import useViewportWidth from "../hooks/useViewportWidth";
 import AgoraActivityInsights from "../components/AgoraActivityInsights";
 
@@ -140,15 +143,17 @@ function AccountEvidence({ row }: { row: ValidatorRow }) {
   );
 }
 
+const result = getSnapshot("agora-activity", agoraActivitySnapshotSchema, raw);
+
 export default function AgoraActivity() {
-  const { data: snapshot, error } = getSnapshot("agora-activity");
-  const [windowId, setWindowId] = useState<AgoraWindow>("90d");
-  const [includeCandidates, setIncludeCandidates] = useState(false);
-  const [query, setQuery] = useState("");
-  const [status, setStatus] = useState("all");
-  const [sort, setSort] = useState("power");
-  const [topicFilter, setTopicFilter] = useState("no-validator");
-  const [category, setCategory] = useState("all");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<AgoraWindow>("window", "90d", raw.timeWindows.map(item => item.id));
+  const [includeCandidates, setIncludeCandidates] = useFlag("candidates", false);
+  const [query, setQuery] = useFilter<string>("q", "");
+  const [status, setStatus] = useFilter<string>("status", "all", ["all", ...Object.keys(labels)]);
+  const [sort, setSort] = useFilter<string>("sort", "power", ["power", "posts", "name"]);
+  const [topicFilter, setTopicFilter] = useFilter<string>("topicFilter", "no-validator", ["all", "no-validator", "no-response"]);
+  const [category, setCategory] = useFilter<string>("category", "all", ["all", ...raw.data.topics.map(topic => topic.category)]);
   const view = useMemo(() => snapshot ? deriveAgoraActivity(snapshot, windowId, includeCandidates) : null, [snapshot, windowId, includeCandidates]);
   const tableRows = useMemo(() => {
     if (!view) return [];

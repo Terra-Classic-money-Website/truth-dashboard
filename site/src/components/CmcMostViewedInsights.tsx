@@ -238,9 +238,9 @@ export default function CmcMostViewedInsights({
         </ul>
         {insights.currentEvidence ? (
           <div className="mt-5 rounded-xl border border-sky-300/20 bg-sky-300/5 p-4">
-            <p className="text-xs uppercase tracking-wider text-sky-200">Latest score</p>
+            <p className="text-xs uppercase tracking-wider text-sky-200">Screenshot rank</p>
             <p className="mt-2 text-lg font-semibold text-white">
-              {formatRank(insights.currentEvidence.rank)} · {formatDate(insights.currentEvidence.observedDate)}
+              {formatRank(insights.currentEvidence.rank)} · added {formatDate(insights.currentEvidence.recordedAt)}
             </p>
             <p className="mt-1 text-sm text-slate-300">
               {insights.currentEvidence.comparison} · {insights.currentEvidence.sourceLabel}.

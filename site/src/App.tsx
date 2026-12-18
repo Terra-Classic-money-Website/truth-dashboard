@@ -1,19 +1,19 @@
-import { useState } from "react";
+import { lazy, useState } from "react";
 import Analytics from "./components/Analytics";
 import PageMetadata from "./components/PageMetadata";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./components/AppLayout";
-import ActiveWallets from "./pages/ActiveWallets";
-import CommunityPool from "./pages/CommunityPool";
-import DexVolume from "./pages/DexVolume";
-import GovernanceParticipation from "./pages/GovernanceParticipation";
-import GovernanceProposals from "./pages/GovernanceProposals";
-import GovernanceValidators from "./pages/GovernanceValidators";
-import AgoraActivity from "./pages/AgoraActivity";
-import Volume from "./pages/Volume";
-import CmcMostViewedRank from "./pages/CmcMostViewedRank";
-import CmcRanking from "./pages/CmcRanking";
-import StakingApr from "./pages/StakingApr";
+const ActiveWallets = lazy(() => import("./pages/ActiveWallets"));
+const CommunityPool = lazy(() => import("./pages/CommunityPool"));
+const DexVolume = lazy(() => import("./pages/DexVolume"));
+const GovernanceParticipation = lazy(() => import("./pages/GovernanceParticipation"));
+const GovernanceProposals = lazy(() => import("./pages/GovernanceProposals"));
+const GovernanceValidators = lazy(() => import("./pages/GovernanceValidators"));
+const AgoraActivity = lazy(() => import("./pages/AgoraActivity"));
+const Volume = lazy(() => import("./pages/Volume"));
+const CmcMostViewedRank = lazy(() => import("./pages/CmcMostViewedRank"));
+const CmcRanking = lazy(() => import("./pages/CmcRanking"));
+const StakingApr = lazy(() => import("./pages/StakingApr"));
 
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -21,10 +21,9 @@ function App() {
   return (
     <>
     <PageMetadata />
-    <Analytics open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+    {!import.meta.env.SSR && <Analytics open={privacyOpen} onClose={() => setPrivacyOpen(false)} />}
     <Routes>
       <Route element={<AppLayout onPrivacy={() => setPrivacyOpen(true)} />}>
-        <Route index element={<Navigate to={{ pathname: "/active-wallets/", search }} replace />} />
         <Route path="/active-wallets" element={<ActiveWallets />} />
         <Route path="/volume" element={<Volume />} />
         <Route path="/dex-volume" element={<DexVolume />} />

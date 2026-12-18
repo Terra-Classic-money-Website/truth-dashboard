@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { positionHint } from "../components/positionHint";
+import { useFilter, useFlag } from "../hooks/useFilter";
+import { useMemo } from "react";
 import Card from "../components/Card";
 import { formatTableValue, formatValue } from "../data/format";
 import { selectGovernanceValidators } from "../data/selectors";
@@ -24,7 +26,7 @@ function InfoHint({
   formula: string;
 }) {
   return (
-    <span className="group relative inline-flex">
+    <span className="group relative inline-flex" onMouseEnter={positionHint} onFocus={positionHint}>
       <button
         type="button"
         aria-label={`${explanation} Formula: ${formula}`}
@@ -32,7 +34,7 @@ function InfoHint({
       >
         ?
       </button>
-      <span className="pointer-events-none absolute left-1/2 top-6 z-20 w-72 -translate-x-1/2 rounded-lg border border-slate-800 bg-slate-950/95 px-3 py-2 text-left text-[11px] font-normal leading-5 text-slate-200 opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+      <span aria-hidden="true" className="governance-hint pointer-events-none absolute left-1/2 top-6 z-20 w-72 -translate-x-1/2 rounded-lg border border-slate-800 bg-slate-950/95 px-3 py-2 text-left text-[11px] font-normal leading-5 text-slate-200 opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
         <span>{explanation}</span>
         <span className="mt-1 block text-slate-400">Formula: {formula}</span>
       </span>
@@ -199,8 +201,8 @@ function RankedTable({
 }
 
 export default function GovernanceValidators() {
-  const [windowId, setWindowId] = useState<GovernanceWindowId>("1y");
-  const [incomeFilterEnabled, setIncomeFilterEnabled] = useState(false);
+  const [windowId, setWindowId] = useFilter<GovernanceWindowId>("window", "1y", ["1y", "2y"]);
+  const [incomeFilterEnabled, setIncomeFilterEnabled] = useFlag("income", false);
   const view = selectGovernanceValidators(windowId);
   const insights = useMemo(
     () => deriveGovernanceValidatorInsights(view.table.rows, windowId),
@@ -452,7 +454,7 @@ export default function GovernanceValidators() {
             </thead>
             <tbody>
               {filteredRows.map((row) => (
-                <tr key={row.rank} className="text-slate-300">
+                <tr key={row.operator} className="text-slate-300">
                   {view.table.columns.map((column) => (
                     <td
                       key={column.key}
@@ -462,7 +464,7 @@ export default function GovernanceValidators() {
                           : "px-4 py-3 whitespace-nowrap"
                       }
                     >
-                      {formatTableValue(
+                      {column.key === "rank" && !row.rank ? "—" : formatTableValue(
                         row[column.key as keyof typeof row],
                         column.unit,
                       )}

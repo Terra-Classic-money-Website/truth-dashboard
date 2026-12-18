@@ -1,17 +1,23 @@
+import { useFilter } from "../hooks/useFilter";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Card from "../components/Card";
 import SnapshotErrorPanel from "../components/SnapshotErrorPanel";
 import TimeSeriesChart from "../components/charts/TimeSeriesChart";
 import { formatDelta, formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { luncVolumeSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/lunc-volume.snapshot.json";
+
 import { selectLuncVolume } from "../data/selectors";
 import PageHeader from "../components/PageHeader";
 import VolumeInsights from "../components/VolumeInsights";
 import useViewportWidth from "../hooks/useViewportWidth";
 
+const result = getSnapshot("lunc-volume", luncVolumeSnapshotSchema, raw);
+
 export default function Volume() {
-  const { data: snapshot, error } = getSnapshot("lunc-volume");
-  const [windowId, setWindowId] = useState<string>("1y");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<string>("window", "1y", raw.timeWindows.map(item => item.id));
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | null>(null);
   const viewportWidth = useViewportWidth();

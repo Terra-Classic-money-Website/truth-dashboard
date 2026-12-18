@@ -24,9 +24,9 @@
     },
     {
       "id": "user-provided-current-reference",
-      "label": "User-provided current reference",
+      "label": "User-provided APR reference",
       "type": "reference",
-      "notes": "Current staking APR confirmed at 3.04% on 2026-09-30."
+      "notes": "Staking APR recorded at 3.04% on 2026-09-30."
     }
   ],
   "notes": [
@@ -485,8 +485,8 @@
     "currentObservation": {
       "observedDate": "2026-09-30",
       "apr": 3.04,
-      "sourceLabel": "User-provided current reference",
-      "evidence": "Current staking APR confirmed at 3.04% on 2026-09-30."
+      "sourceLabel": "User-provided APR reference",
+      "evidence": "Staking APR recorded at 3.04% on 2026-09-30."
     },
     "stats": {
       "cdxCaptureCount": 22,

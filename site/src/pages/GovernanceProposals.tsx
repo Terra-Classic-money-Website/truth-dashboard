@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { positionHint } from "../components/positionHint";
+import { useFilter, useFlag } from "../hooks/useFilter";
+import { useMemo } from "react";
 import Card from "../components/Card";
 import { formatTableValue } from "../data/format";
 import { selectGovernanceProposals } from "../data/selectors";
@@ -335,7 +337,7 @@ function computeProposalInsights(rows: ProposalRow[]): ProposalInsights {
 
 function InfoHint({ text }: { text: string }) {
   return (
-    <span className="group relative inline-flex">
+    <span className="group relative inline-flex" onMouseEnter={positionHint} onFocus={positionHint}>
       <button
         type="button"
         aria-label={text}
@@ -343,7 +345,7 @@ function InfoHint({ text }: { text: string }) {
       >
         ?
       </button>
-      <span className="pointer-events-none absolute left-1/2 top-6 z-20 w-72 -translate-x-1/2 rounded-lg border border-slate-800 bg-slate-950/95 px-3 py-2 text-left text-[11px] font-normal leading-5 text-slate-200 opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+      <span aria-hidden="true" className="governance-hint pointer-events-none absolute left-1/2 top-6 z-20 w-72 -translate-x-1/2 rounded-lg border border-slate-800 bg-slate-950/95 px-3 py-2 text-left text-[11px] font-normal leading-5 text-slate-200 opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
         {text}
       </span>
     </span>
@@ -575,11 +577,11 @@ function TopListCard({
 }
 
 export default function GovernanceProposals() {
-  const view = selectGovernanceProposals();
-  const [query, setQuery] = useState("");
-  const [sortBy, setSortBy] = useState("endDate");
-  const [status, setStatus] = useState("all");
-  const [descending, setDescending] = useState(true);
+  const view = useMemo(() => selectGovernanceProposals(), []);
+  const [query, setQuery] = useFilter<string>("q", "");
+  const [sortBy, setSortBy] = useFilter<string>("sort", "endDate", view.filters.sortOptions.map(item => item.id));
+  const [status, setStatus] = useFilter<string>("status", "all", view.filters.statusOptions.map(item => item.id));
+  const [descending, setDescending] = useFlag("descending", true);
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -633,10 +635,10 @@ export default function GovernanceProposals() {
       <Card>
         <div className="grid gap-4 xl:grid-cols-3">
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-slate-500">
+            <label htmlFor="proposal-search" className="text-xs uppercase tracking-wider text-slate-500">
               Search
             </label>
-            <input
+            <input id="proposal-search"
               className="w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm text-slate-300"
               placeholder="Search by id, title, type..."
               type="text"
@@ -645,10 +647,10 @@ export default function GovernanceProposals() {
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-slate-500">
+            <label htmlFor="proposal-sort" className="text-xs uppercase tracking-wider text-slate-500">
               Sort
             </label>
-            <select
+            <select id="proposal-sort"
               className="w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm text-slate-300"
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
@@ -661,10 +663,10 @@ export default function GovernanceProposals() {
             </select>
           </div>
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-slate-500">
+            <label htmlFor="proposal-status" className="text-xs uppercase tracking-wider text-slate-500">
               Status
             </label>
-            <select
+            <select id="proposal-status"
               className="w-full rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm text-slate-300"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
@@ -814,8 +816,8 @@ export default function GovernanceProposals() {
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-white">{view.table.title}</h2>
-          <span className="text-xs text-slate-500">Table note placeholder</span>
+          <h2 id="proposals" className="text-base font-semibold text-white">{view.table.title}</h2>
+          <span className="text-xs text-slate-500">{import.meta.env.SSR ? "Latest 12 shown · download JSON for all proposals" : "Select an ID to open a shareable proposal link"}</span>
         </div>
         <div className="section-scroll-x mt-4 rounded-xl border border-slate-800">
           <table className="w-full min-w-[1120px] text-left text-sm">
@@ -829,8 +831,8 @@ export default function GovernanceProposals() {
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="text-slate-300">
+              {(import.meta.env.SSR ? rows.slice(0, 12) : rows).map((row) => (
+                <tr id={`proposal-${row.id}`} key={row.id} className="text-slate-300">
                   {view.table.columns.map((column) => (
                     <td
                       key={column.key}
@@ -841,7 +843,9 @@ export default function GovernanceProposals() {
                           : "whitespace-nowrap",
                       ].join(" ")}
                     >
-                      {formatTableValue(
+                      {column.key === "id" ? (
+                        <a className="underline underline-offset-2" href={`?q=${row.id}#proposal-${row.id}`}>{row.id}</a>
+                      ) : formatTableValue(
                         row[column.key as keyof typeof row],
                         column.unit,
                       )}

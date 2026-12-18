@@ -85,6 +85,13 @@ function isWithinWindow(
   return time >= start.getTime() && time <= end.getTime();
 }
 
+export function availableAprWindows(snapshot: StakingAprSnapshot) {
+  const end = snapshot.data.currentObservation?.observedDate ?? snapshot.coverage.end;
+  return snapshot.timeWindows.filter(w => snapshot.data.observations.some(o =>
+    o.status === "apr_observed" && o.apr !== null && isWithinWindow(o.capturedAt, w, end),
+  ));
+}
+
 function groupByMonth(observations: ObservedApr[]) {
   const groups = new Map<string, ObservedApr[]>();
   observations.forEach((observation) => {
@@ -156,10 +163,9 @@ export function selectStakingApr(
   );
   const currentReference = snapshot.data.currentObservation;
   const referenceDate = currentReference?.observedDate ?? snapshot.coverage.end;
-  const capturesInWindow = allCaptures.filter((capture) =>
+  const captures = allCaptures.filter((capture) =>
     isWithinWindow(capture.capturedAt, selectedWindow, referenceDate),
   );
-  const captures = capturesInWindow.length ? capturesInWindow : allCaptures;
   const excludedCaptures = captures.filter((capture) => capture.status === "excluded");
   const eligibleCaptures = captures.length - excludedCaptures.length;
   const observations = captures.filter(
@@ -205,7 +211,7 @@ export function selectStakingApr(
     ? {
         t: currentReferenceInWindow.observedDate,
         v: currentReferenceInWindow.apr,
-        tooltipLabel: `Current reference · ${formatDate(currentReferenceInWindow.observedDate)} · ${currentReferenceInWindow.sourceLabel}`,
+        tooltipLabel: `Dated reference · ${formatDate(currentReferenceInWindow.observedDate)} · ${currentReferenceInWindow.sourceLabel}`,
         color: "#f7b955",
       }
     : null;
@@ -278,13 +284,13 @@ export function selectStakingApr(
     : null;
   const archiveStatus = `Latest archived APR: ${formatApr(latest.apr)} on ${formatDate(latest.capturedAt)} · ${formatValue({ value: rangeDelta, unit: "percentage_points" })} since ${formatDate(first.capturedAt)} (${formatApr(first.apr)} at the first capture)`;
   const headerStatus = currentReference
-    ? `Current reference: ${formatApr(currentReference.apr)} on ${formatDate(currentReference.observedDate)} · latest archive: ${formatApr(latest.apr)} on ${formatDate(latest.capturedAt)} (${Math.round(currentReferenceGapDays ?? 0)} days earlier) · no interim archive readings`
+    ? `Dated reference: ${formatApr(currentReference.apr)} on ${formatDate(currentReference.observedDate)} · latest archive: ${formatApr(latest.apr)} on ${formatDate(latest.capturedAt)} (${Math.round(currentReferenceGapDays ?? 0)} days earlier) · no valid interim archive readings`
     : archiveStatus;
   const chartDescription =
     mode === "monthly"
-      ? `Amber values are monthly medians of archived captures${currentReferenceInWindow ? `, with a separate current reference from ${currentReferenceInWindow.sourceLabel} dated ${formatDate(currentReferenceInWindow.observedDate)}` : ""}. The current reference is not included in monthly medians, and the line joins points in chronological order.`
+      ? `Amber values are monthly medians of archived captures${currentReferenceInWindow ? `, with a separate reference from ${currentReferenceInWindow.sourceLabel} dated ${formatDate(currentReferenceInWindow.observedDate)}` : ""}. The dated reference is not included in monthly medians, and the line joins points in chronological order.`
       : currentReferenceInWindow
-        ? `Amber dots show Wayback captures and the separate current reference dated ${formatDate(currentReferenceInWindow.observedDate)}. The line connects reported readings in chronological order.`
+        ? `Amber dots show Wayback captures and the separate reference dated ${formatDate(currentReferenceInWindow.observedDate)}. The line connects reported readings in chronological order.`
         : "Amber dots show APR readings from Wayback captures. The line connects readings in chronological order.";
 
   return {
@@ -298,8 +304,8 @@ export function selectStakingApr(
     chart: {
       title:
         mode === "monthly"
-          ? "Monthly median APR + current reference"
-          : "Staking APR snapshots + current reference",
+          ? "Monthly median APR + dated reference"
+          : "Staking APR snapshots + dated reference",
       description: chartDescription,
       pointCount: chartPoints.length,
       captureCount: observations.length,
@@ -312,7 +318,7 @@ export function selectStakingApr(
         },
         ...(currentReferenceInWindow
           ? [{
-              label: "Current reference",
+              label: "Dated reference",
               value: currentReferenceInWindow.apr,
               color: "#f7b955",
             }]
@@ -338,7 +344,7 @@ export function selectStakingApr(
         id: currentReferenceInWindow
           ? "kpi.currentStakingApr"
           : "kpi.latestStakingApr",
-        label: currentReferenceInWindow ? "Current APR reference" : "Latest archived APR",
+        label: currentReferenceInWindow ? "Dated APR reference" : "Latest archived APR",
         value: currentReferenceInWindow?.apr ?? latest.apr,
         unit: "percent_points",
         sublabel: currentReferenceInWindow
@@ -359,7 +365,7 @@ export function selectStakingApr(
       },
       {
         id: "kpi.currentArchiveDifference",
-        label: currentReferenceInWindow ? "Current vs archive" : "Archive range change",
+        label: currentReferenceInWindow ? "Reference vs archive" : "Archive range change",
         value: currentReferenceInWindow ? currentReferenceDelta! : rangeDelta,
         unit: currentReferenceInWindow ? "signed_percentage_points" : "percentage_points",
         sublabel: currentReferenceInWindow
@@ -380,8 +386,8 @@ export function selectStakingApr(
       highlights: [
         `Across ${observations.length} archived observations, displayed APR moved from ${formatApr(first.apr)} on ${formatDateTime(first.capturedAt)} to ${formatApr(latest.apr)} on ${formatDateTime(latest.capturedAt)} (${formatValue({ value: rangeDelta, unit: "percentage_points" })}${relativeChange === null ? "" : `; ${formatPercentFraction(relativeChange)} relative`}).`,
         currentReferenceInWindow && currentReferenceGapDays !== null
-          ? `The separate current reference is ${formatApr(currentReferenceInWindow.apr)} on ${formatDate(currentReferenceInWindow.observedDate)}, ${formatSignedPercentagePoints(currentReferenceDelta!)} vs the latest archived ${formatApr(latest.apr)} on ${formatDate(latest.capturedAt)}. There are no Wayback APR observations across the ${Math.round(currentReferenceGapDays)}-day gap.`
-          : "No separate current reference falls within this history range.",
+          ? `The separate dated reference is ${formatApr(currentReferenceInWindow.apr)} on ${formatDate(currentReferenceInWindow.observedDate)}, ${formatSignedPercentagePoints(currentReferenceDelta!)} vs the latest archived ${formatApr(latest.apr)} on ${formatDate(latest.capturedAt)}. There are no Wayback APR observations across the ${Math.round(currentReferenceGapDays)}-day gap.`
+          : "No separate dated reference falls within this history range.",
         `The highest observed APR was ${formatApr(highest.apr)} on ${formatDateTime(highest.capturedAt)}; the lowest was ${formatApr(lowest.apr)} on ${formatDateTime(lowest.capturedAt)}.`,
         previous && latestDelta !== null && latestGapDays !== null
           ? `The latest archived reading is ${formatApr(latest.apr)}, ${describeAprChange(latestDelta)} than the prior capture (${formatApr(previous.apr)}) ${Math.round(latestGapDays)} days earlier.`
@@ -450,7 +456,7 @@ export function selectStakingApr(
       method: {
         metricDefinition:
           "Aggregate Terra Classic Staking APR displayed on Validator Info’s network page. Archived numbers are shown as published and are not recalculated from on-chain inputs.",
-        dataWindow: `${formatDateTime(first.capturedAt)} → ${formatDateTime(latest.capturedAt)} · ${observations.length} APR observations · ${captures.length} CDX captures${currentReference ? ` · separate current reference: ${formatApr(currentReference.apr)} on ${formatDate(currentReference.observedDate)}` : ""}`,
+        dataWindow: `${formatDateTime(first.capturedAt)} → ${formatDateTime(latest.capturedAt)} · ${observations.length} APR observations · ${captures.length} CDX captures${currentReference ? ` · separate dated reference: ${formatApr(currentReference.apr)} on ${formatDate(currentReference.observedDate)}` : ""}`,
         notes: [
           ...snapshot.notes,
           ...(currentReference

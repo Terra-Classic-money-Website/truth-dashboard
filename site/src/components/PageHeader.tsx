@@ -1,3 +1,5 @@
+import DatasetInfo from "./DatasetInfo";
+
 type PageHeaderProps = {
   title: string;
   subtitle: string;
@@ -29,10 +31,11 @@ export default function PageHeader({
         </p>
       </div>
       {status ? (
-        <p className="text-xs uppercase tracking-wider text-slate-500">
+        <p className="text-xs uppercase tracking-wider text-slate-300">
           {status}
         </p>
       ) : null}
+      <DatasetInfo hasStatus={Boolean(status)} />
     </header>
   );
 }

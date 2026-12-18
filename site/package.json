@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-tailwind.mjs",
+    "predev": "node scripts/build-datasets.mjs && node scripts/build-tailwind.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-tailwind.mjs",
+    "prebuild": "node scripts/build-datasets.mjs && node scripts/build-tailwind.mjs",
     "build": "tsc -b && vite build && node scripts/generate-search-pages.mjs",
     "build:active-wallets": "node scripts/build-active-wallets-snapshot.mjs",
     "build:cmc-most-viewed": "node scripts/build-cmc-most-viewed-snapshot.mjs",

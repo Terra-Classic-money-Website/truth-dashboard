@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import terraClassicSign from "../img/terra-classic-sign.svg";
 
@@ -61,6 +61,23 @@ function NavLinks({
 
 export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const panel = drawer.current!;
+    const opener = trigger.current;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setDrawerOpen(false);
+    panel.showModal();
+    panel.querySelector<HTMLButtonElement>('[aria-label="Close menu"]')?.focus();
+    desktop.addEventListener("change", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      panel.close();
+      opener?.focus({ preventScroll: true });
+    };
+  }, [drawerOpen]);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") {
       return "dark";
@@ -154,14 +171,14 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
               )}
             </button>
           </div>
-          <h1 className="mt-2 text-lg font-semibold text-white">
+          <p className="mt-2 text-lg font-semibold text-white">
             <Link
               to="/active-wallets/"
               className="text-white hover:text-white"
             >
               Truth Dashboard
             </Link>
-          </h1>
+          </p>
           <p className="mt-2 text-sm text-slate-400">
             Data collected during the research and writing of Terra Classic Four
             Years After: State of the Chain Report (2022–2026)
@@ -211,7 +228,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        <div className="md:hidden sticky top-0 z-40 border-b border-slate-800 bg-slate-950/85 backdrop-blur">
+        <div className="mobile-header md:hidden sticky top-0 z-40 border-b border-slate-800 bg-slate-950/85 backdrop-blur">
           <div className="flex items-center justify-between px-4 py-3">
             <Link to="/active-wallets/" className="flex items-center gap-3">
               <img
@@ -231,6 +248,9 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
+              ref={trigger}
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-menu"
               aria-label="Open menu"
               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-800 bg-slate-900/70 text-slate-200"
             >
@@ -252,18 +272,20 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
           </div>
         </div>
 
-        <main className="flex-1">
+        <main id="dashboard" className="flex-1">
           <div className="w-full min-h-full px-4 py-8 md:px-8 lg:px-10">
             <Outlet />
           </div>
         </main>
       </div>
 
-      <div
-        className={`fixed inset-0 z-50 md:hidden ${
-          drawerOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-        aria-hidden={!drawerOpen}
+      <dialog
+        ref={drawer}
+        id="mobile-menu"
+        aria-label="Dashboard navigation"
+        inert={!drawerOpen}
+        onCancel={() => setDrawerOpen(false)}
+        className="fixed inset-0 md:hidden"
       >
         <div
           className={`absolute inset-0 bg-black/60 transition-opacity ${
@@ -412,7 +434,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
             </div>
           </nav>
           <div className="border-t border-slate-800 px-5 py-4 text-2xs text-slate-500">
-            <button type="button" onClick={onPrivacy} className="block mb-3 underline underline-offset-2">Analytics settings</button>
+            <button type="button" onClick={() => { setDrawerOpen(false); onPrivacy(); }} className="block mb-3 underline underline-offset-2">Analytics settings</button>
             All rights reserved @ Terra-Classic.money 2026 - Designed and
             developed by{" "}
             <a
@@ -423,7 +445,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
             </a>
           </div>
         </div>
-      </div>
+      </dialog>
     </div>
   );
 }

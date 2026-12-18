@@ -62,7 +62,7 @@ export default function StakingAprInsights({
       <div>
         <h2 className="text-xl font-semibold text-white">Insights &amp; Archive Health</h2>
         <p className="mt-1 text-sm text-slate-400">
-          Historical findings describe archive captures; the current reference is identified separately.
+          Historical findings describe archive captures; the dated reference is identified separately.
         </p>
       </div>
 
@@ -172,7 +172,7 @@ export default function StakingAprInsights({
             </div>
             {insights.archiveHealth.currentReferenceGapDays !== null ? (
               <div className="rounded-xl border border-amber-300/20 bg-amber-300/5 p-4">
-                <p className="text-xs uppercase tracking-wider text-slate-500">Current reference gap</p>
+                <p className="text-xs uppercase tracking-wider text-slate-500">Dated reference gap</p>
                 <p className="mt-2 text-lg font-semibold text-amber-200">
                   {Math.round(insights.archiveHealth.currentReferenceGapDays)} days
                 </p>

@@ -1,4 +1,4 @@
-import { getProposalsRaw } from "../governanceRaw";
+import rows from "../../generated/proposals.json";
 
 function asNumber(value: unknown) {
   const num = typeof value === "number" ? value : Number(value ?? 0);
@@ -19,8 +19,6 @@ function voteSummary(row: {
 }
 
 export function selectGovernanceProposals() {
-  const raw = getProposalsRaw();
-  const rows = raw.payload.rows ?? [];
   const statuses = Array.from(new Set(rows.map((row) => String(row.status ?? "")))).filter(Boolean);
 
   return {

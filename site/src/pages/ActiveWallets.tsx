@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useFilter } from "../hooks/useFilter";
+import { useMemo } from "react";
 import Card from "../components/Card";
 import SnapshotErrorPanel from "../components/SnapshotErrorPanel";
 import TimeSeriesChart from "../components/charts/TimeSeriesChart";
@@ -9,13 +10,18 @@ import {
   formatValue,
 } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { activeWalletsSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/active-wallets.snapshot.json";
+
 import { selectActiveWallets } from "../data/selectors";
 import PageHeader from "../components/PageHeader";
 import useViewportWidth from "../hooks/useViewportWidth";
 
+const result = getSnapshot("active-wallets", activeWalletsSnapshotSchema, raw);
+
 export default function ActiveWallets() {
-  const [windowId, setWindowId] = useState<string>("3y");
-  const { data: snapshot, error } = getSnapshot("active-wallets");
+  const [windowId, setWindowId] = useFilter<string>("window", "3y", raw.timeWindows.map(item => item.id));
+  const { data: snapshot, error } = result;
   const viewportWidth = useViewportWidth();
   const view = useMemo(
     () => (snapshot ? selectActiveWallets(snapshot, windowId) : null),
@@ -51,6 +57,7 @@ export default function ActiveWallets() {
         {["2 Years", "3 Years", "All"].map((label) => (
           <button
             key={label}
+            aria-pressed={windowId === (label === "All" ? "all" : label === "2 Years" ? "2y" : "3y")}
             className="rounded-full border border-slate-800 px-4 py-2 text-xs uppercase tracking-wider text-slate-300 hover:border-amber-300 hover:text-amber-200 transition"
             type="button"
             onClick={() =>
@@ -65,7 +72,7 @@ export default function ActiveWallets() {
       </div>
 
       <Card>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div id="participants" className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-white">Participants</h2>
             <p className="mt-1 text-sm text-slate-400">

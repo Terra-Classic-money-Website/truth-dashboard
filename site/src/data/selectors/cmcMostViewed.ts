@@ -211,7 +211,7 @@ export function selectCmcMostViewed(
   const chartPoints = mode === "monthly" ? monthlyPoints : rawPoints;
   const rankCaptureRate = captures.length ? observations.length / captures.length : 0;
   const latestEvidenceLabel = latestEvidence
-    ? formatDate(latestEvidence.observedDate)
+    ? formatDate(latestEvidence.recordedAt)
     : null;
   const currentRankDelta = latestEvidence
     ? latestEvidence.rank - latest.rank
@@ -231,7 +231,7 @@ export function selectCmcMostViewed(
         {
           t: latestEvidence.recordedAt,
           v: latestEvidence.rank,
-          tooltipLabel: `Latest score · ${latestEvidenceLabel}`,
+          tooltipLabel: `Screenshot rank · added ${latestEvidenceLabel}`,
         },
       ]
     : [];
@@ -287,7 +287,7 @@ export function selectCmcMostViewed(
       title: snapshot.title,
       subtitle: snapshot.subtitle ?? "",
       status: latestEvidence
-        ? `Latest screenshot: ${formatRank(latestEvidence.rank)} on ${latestEvidenceLabel} · ${currentDeltaText} (${formatRank(latest.rank)} latest Wayback)`
+        ? `Undated screenshot: ${formatRank(latestEvidence.rank)} added ${latestEvidenceLabel} · ${currentDeltaText} (${formatRank(latest.rank)} latest Wayback)`
         : `Latest archive observation: ${latestLabel} · ${formatRank(latest.rank)} · ${describeRankChange(rankDelta)}`,
     },
     windows: snapshot.timeWindows,
@@ -300,8 +300,8 @@ export function selectCmcMostViewed(
           : "Observed Most Viewed rank",
       description:
         mode === "monthly"
-          ? "Median of all parseable Wayback captures in each calendar month, followed by the latest dated score. Lower rank is better."
-          : "Parseable Wayback captures are plotted at their capture time, followed by the latest dated score. Lower rank is better; no value is inferred between captures.",
+          ? "Median of all parseable Wayback captures in each calendar month, followed by the undated screenshot plotted on its date of addition. Lower rank is better."
+          : "Parseable Wayback captures are plotted at their capture time, followed by the undated screenshot plotted on its date of addition. Lower rank is better; no value is inferred between captures.",
       pointCount: chartPoints.length,
       latestPointCount: latestChartPoints.length,
     },
@@ -310,8 +310,8 @@ export function selectCmcMostViewed(
       ? [
           {
             id: "kpi.latestMostViewedScore",
-            label: "Latest score",
-            sublabel: `CMC screenshot · ${latestEvidenceLabel}`,
+            label: "Screenshot rank",
+            sublabel: `CMC screenshot · added ${latestEvidenceLabel}`,
             value: latestEvidence.rank,
             unit: "rank",
             delta:
@@ -366,7 +366,7 @@ export function selectCmcMostViewed(
       highlights: [
         ...(latestEvidence
           ? [
-              `The latest user-provided screenshot shows ${formatRank(latestEvidence.rank)} on ${latestEvidenceLabel}; ${currentDeltaInsightText}.`,
+              `An undated screenshot added ${latestEvidenceLabel} shows ${formatRank(latestEvidence.rank)}, ${currentDeltaInsightText}.`,
             ]
           : []),
         `The latest Wayback position is ${formatRank(latest.rank)} on ${latestLabel}; ${describeRankChange(rankDelta).toLowerCase()}.`,
@@ -382,10 +382,10 @@ export function selectCmcMostViewed(
           ? [
               {
                 id: "insight.latestScore",
-                label: "Latest score",
+                label: "Screenshot rank",
                 value: latestEvidence.rank,
                 unit: "rank",
-                note: `Screenshot evidence · ${latestEvidenceLabel}`,
+                note: `Screenshot evidence · added ${latestEvidenceLabel}`,
               },
               {
                 id: "insight.latestWaybackRank",
@@ -398,7 +398,7 @@ export function selectCmcMostViewed(
           : [
               {
                 id: "insight.currentRank",
-                label: "Current observed rank",
+                label: "Archived rank",
                 value: latest.rank,
                 unit: "rank",
                 note: latestLabel,
@@ -460,7 +460,7 @@ export function selectCmcMostViewed(
           "The 22 Mar 2021 #26 capture remains in raw archive provenance but is intentionally excluded from the plotted chart.",
           ...(latestEvidence
             ? [
-                "The latest score is screenshot evidence supplied by the dashboard operator, not a Wayback capture, and is shown as a separate chart point and in the KPI/provenance callout.",
+                "The chart places the undated screenshot on its date of addition.",
               ]
             : []),
         ],

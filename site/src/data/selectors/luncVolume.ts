@@ -6,7 +6,7 @@ type VolumePoint =
 
 const monthFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
-  year: "2-digit",
+  year: "numeric",
   timeZone: "UTC",
 });
 
@@ -343,7 +343,7 @@ export function selectLuncVolume(
   }));
 
   const highlights = [
-    `Current volume is ${formatPercentFraction(currentVsPeak)} from the range peak of ${formatValue({ value: summary.peak.v, unit: "usd" })} on ${formatDayLabel(summary.peak.t)}.`,
+    `Latest recorded volume is ${formatPercentFraction(currentVsPeak)} from the range peak of ${formatValue({ value: summary.peak.v, unit: "usd" })} on ${formatDayLabel(summary.peak.t)}.`,
     `The latest day is ${formatPercentFraction(currentVsAverage)} vs the selected-range average of ${formatValue({ value: summary.average, unit: "usd" })}.`,
     recentChange === null
       ? `The latest ${recentCount} days average ${formatValue({ value: recentAverage, unit: "usd" })}.`
@@ -355,7 +355,7 @@ export function selectLuncVolume(
   const kpiSnapshot = [
     {
       id: "kpi.currentVolume",
-      label: "Current 24h volume",
+      label: "Latest 24h volume",
       value: latest.v,
       unit: "usd",
       asOf: latest.t,
@@ -371,7 +371,7 @@ export function selectLuncVolume(
     },
     {
       id: "kpi.drawdown",
-      label: "Current vs peak",
+      label: "Latest vs peak",
       value: currentVsPeak,
       unit: "percent",
       asOf: latest.t,

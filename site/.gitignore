@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 research/agora/.cache*/
 *.sw?
+
+# Generated from research snapshots before dev and production builds
+/src/generated/
+/public/data/
+/public/llms.txt

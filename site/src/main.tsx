@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import pages from "./page-metadata.json";
 import "./index.css";
+import "./pages/agora-activity.css";
 import App from "./App.tsx";
 
 // Existing public links encode routes after '#/'. Translate them before React
@@ -21,6 +22,11 @@ function migrateLegacyRoute() {
 }
 
 migrateLegacyRoute();
+// Keep the prerendered wallet page in place while its interactive module loads.
+if (window.location.pathname === "/") {
+  const { search, hash } = window.location;
+  window.history.replaceState(window.history.state, "", pages[0].path + search + hash);
+}
 window.addEventListener("hashchange", migrateLegacyRoute);
 
 createRoot(document.getElementById("root")!).render(

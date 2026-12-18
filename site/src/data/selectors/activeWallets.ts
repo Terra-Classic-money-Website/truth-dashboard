@@ -8,7 +8,7 @@ export function selectActiveWallets(
   const formatPeriodLabel = (periodEnd: string) =>
     new Intl.DateTimeFormat("en-US", {
       month: "short",
-      year: "2-digit",
+      year: "numeric",
       timeZone: "UTC",
     }).format(new Date(`${periodEnd}T00:00:00Z`));
   const selectedWindow = snapshot.timeWindows.find(
@@ -66,6 +66,10 @@ export function selectActiveWallets(
     },
   );
 
+  // Keep the period keys sortable, then annotate incomplete comparisons.
+  const months = totalSeries.points.map(point => point.periodEnd);
+  const labelPeriod = (key: string, count: number, expected: number) =>
+    count === expected ? key : `${key} (partial, ${count}/${expected} months)`;
   const thresholds = [50000, 25000, 15000];
   const milestoneRows = thresholds.map((threshold) => {
     const below = builtTotalSeries.points.filter((point) => point.v < threshold);
@@ -130,11 +134,16 @@ export function selectActiveWallets(
       ...snapshot.data.tables,
       yearSummary: {
         ...snapshot.data.tables.yearSummary,
-        rows: yearRows,
+        rows: yearRows.map(row => ({
+          ...row, year: labelPeriod(row.year, months.filter(m => m.startsWith(row.year)).length, 12),
+        })),
       },
       quarterlySummary: {
         ...snapshot.data.tables.quarterlySummary,
-        rows: quarterRows,
+        rows: quarterRows.map(row => ({
+          ...row, quarter: labelPeriod(row.quarter, months.filter(m =>
+            `${m.slice(0, 4)} Q${Math.ceil(Number(m.slice(5, 7)) / 3)}` === row.quarter).length, 3),
+        })),
       },
     },
     extremes: snapshot.data.extremes,

@@ -1,3 +1,4 @@
+import { useFilter } from "../hooks/useFilter";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Card from "../components/Card";
 import PageHeader from "../components/PageHeader";
@@ -6,7 +7,11 @@ import StakingAprInsights from "../components/StakingAprInsights";
 import TimeSeriesChart from "../components/charts/TimeSeriesChart";
 import { formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { stakingAprSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/staking-apr.snapshot.json";
+
 import {
+  availableAprWindows,
   selectStakingApr,
   type StakingAprMode,
 } from "../data/selectors";
@@ -42,10 +47,15 @@ function buildMonthlyTicks(points: Array<{ t?: string; periodEnd?: string }>) {
   return ticks;
 }
 
+const result = getSnapshot("staking-apr", stakingAprSnapshotSchema, raw);
+
+// A reference point alone cannot support archive statistics.
+const availableWindows = result.data ? availableAprWindows(result.data).map(item => item.id) : [];
+
 export default function StakingApr() {
-  const { data: snapshot, error } = getSnapshot("staking-apr");
-  const [windowId, setWindowId] = useState("all");
-  const [mode, setMode] = useState<StakingAprMode>("snapshots");
+  const { data: snapshot, error } = result;
+  const [windowId, setWindowId] = useFilter<string>("window", "all", availableWindows);
+  const [mode, setMode] = useFilter<StakingAprMode>("mode", "snapshots", ["snapshots", "monthly"]);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | null>(null);
   const viewportWidth = useViewportWidth();
@@ -125,6 +135,8 @@ export default function StakingApr() {
               <button
                 key={window.id}
                 type="button"
+                disabled={!availableWindows.includes(window.id)}
+                title={availableWindows.includes(window.id) ? undefined : "No valid archived APR readings in this window"}
                 aria-pressed={window.id === windowId}
                 onClick={() => setWindowId(window.id)}
                 className={`rounded-full border px-4 py-2 text-xs uppercase tracking-wider transition ${
@@ -168,7 +180,7 @@ export default function StakingApr() {
           <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-xs uppercase tracking-wider text-slate-500">
             <p>
               {view.chart.pointCount} {mode === "monthly" ? "months" : "captures"}
-              {view.chart.currentReferenceCount ? " + current reference" : ""} · interactive chart
+              {view.chart.currentReferenceCount ? " + dated reference" : ""} · interactive chart
             </p>
             {view.chart.legendItems.map((item) => (
               <p key={item.label} className="flex items-center gap-2 text-slate-300">

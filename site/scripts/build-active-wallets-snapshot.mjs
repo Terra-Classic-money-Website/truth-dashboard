@@ -22,7 +22,7 @@ const importedPoints = [
 const generatedAt = "2026-12-17";
 const monthFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
-  year: "2-digit",
+  year: "numeric",
   timeZone: "UTC",
 });
 const integerFormatter = new Intl.NumberFormat("en-US", {
@@ -282,7 +282,7 @@ function main() {
     kpiSnapshot: [
       {
         id: "kpi.currentMonth",
-        label: "Current month",
+        label: "Latest observed month",
         value: latest.v,
         unit: "count",
         asOf: latest.periodEnd,
@@ -302,7 +302,7 @@ function main() {
         value: drawdown,
         unit: "percent",
         asOf: latest.periodEnd,
-        note: "Current vs peak",
+        note: "Latest vs peak",
       },
       {
         id: "kpi.roll12Avg",

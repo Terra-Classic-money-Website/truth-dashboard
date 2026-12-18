@@ -1,3 +1,4 @@
+import { useFilter } from "../hooks/useFilter";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Card from "../components/Card";
 import DexVolumeInsights from "../components/DexVolumeInsights";
@@ -8,13 +9,19 @@ import DexVolumeChart, {
 import PageHeader from "../components/PageHeader";
 import { formatDelta, formatValue } from "../data/format";
 import { getSnapshot } from "../data/loadSnapshot";
+import { dexVolumeSnapshotSchema } from "../data/contracts";
+import raw from "../data/snapshots/dex-volume.snapshot.json";
+
 import { selectDexVolume, type DexVolumeMode } from "../data/selectors";
 
+const result = getSnapshot("dex-volume", dexVolumeSnapshotSchema, raw);
+
 export default function DexVolume() {
-  const { data: snapshot, error } = getSnapshot("dex-volume");
-  const [mode, setMode] = useState<DexVolumeMode>("daily");
-  const [windowId, setWindowId] = useState("1w");
-  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const { data: snapshot, error } = result;
+  const [mode, setMode] = useFilter<DexVolumeMode>("mode", "daily", ["daily", "monthly"]);
+  const [windowId, setWindowId] = useFilter<string>("window", "1w", raw.timeWindows.map(item => item.id));
+  const [hidden, setHidden] = useFilter<string>("hide", "");
+  const hiddenIds = hidden ? hidden.split(",") : [];
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | null>(null);
   const effectiveWindowId =
@@ -157,13 +164,11 @@ export default function DexVolume() {
             total={view.total}
             hiddenIds={hiddenIds}
             onToggle={(id) =>
-              setHiddenIds((current) =>
-                current.includes(id)
-                  ? current.filter((item) => item !== id)
-                  : [...current, id],
+              setHidden(
+                (hiddenIds.includes(id) ? hiddenIds.filter(item => item !== id) : [...hiddenIds, id]).join(","),
               )
             }
-            onShowAll={() => setHiddenIds([])}
+            onShowAll={() => setHidden("")}
           />
         </Card>
       </section>
