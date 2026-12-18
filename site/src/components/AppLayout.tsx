@@ -8,23 +8,23 @@ type NavItem = {
 };
 
 const healthLinks: NavItem[] = [
-  { label: "Active On-Chain Wallets", to: "/active-wallets" },
-  { label: "Trading Volume (CoinGecko)", to: "/volume" },
-  { label: "Trading Volume (DEX / On-Chain)", to: "/dex-volume" },
-  { label: "CMC Most Viewed rank", to: "/cmc-most-viewed-rank" },
-  { label: "Staking APR (Validator Info)", to: "/staking-apr" },
-  { label: "CMC Ranking", to: "/cmc-ranking" },
+  { label: "Active On-Chain Wallets", to: "/active-wallets/" },
+  { label: "Trading Volume (CoinGecko)", to: "/volume/" },
+  { label: "Trading Volume (DEX / On-Chain)", to: "/dex-volume/" },
+  { label: "CMC Most Viewed rank", to: "/cmc-most-viewed-rank/" },
+  { label: "Staking APR (Validator Info)", to: "/staking-apr/" },
+  { label: "CMC Ranking", to: "/cmc-ranking/" },
 ];
 
 const managementLinks: NavItem[] = [
-  { label: "Expenditures and investments", to: "/community-pool" },
+  { label: "Expenditures and investments", to: "/community-pool/" },
 ];
 
 const governanceLinks: NavItem[] = [
-  { label: "Participation", to: "/governance/participation" },
-  { label: "Validators", to: "/governance/validators" },
-  { label: "Proposals", to: "/governance/proposals" },
-  { label: "Validator activity on Agora", to: "/governance/agora" },
+  { label: "Participation", to: "/governance/participation/" },
+  { label: "Validators", to: "/governance/validators/" },
+  { label: "Proposals", to: "/governance/proposals/" },
+  { label: "Validator activity on Agora", to: "/governance/agora/" },
 ];
 
 const navLinkClasses = ({ isActive }: { isActive: boolean }) =>
@@ -93,7 +93,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
         <div className="px-6 py-6 border-b border-slate-800">
           <div className="flex items-center justify-between">
             <Link
-              to="/active-wallets"
+              to="/active-wallets/"
               className="flex items-center gap-2 text-xs uppercase tracking-widest text-slate-500"
             >
               <img
@@ -156,7 +156,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
           </div>
           <h1 className="mt-2 text-lg font-semibold text-white">
             <Link
-              to="/active-wallets"
+              to="/active-wallets/"
               className="text-white hover:text-white"
             >
               Truth Dashboard
@@ -213,7 +213,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <div className="md:hidden sticky top-0 z-40 border-b border-slate-800 bg-slate-950/85 backdrop-blur">
           <div className="flex items-center justify-between px-4 py-3">
-            <Link to="/active-wallets" className="flex items-center gap-3">
+            <Link to="/active-wallets/" className="flex items-center gap-3">
               <img
                 src={terraClassicSign}
                 alt=""
@@ -279,7 +279,7 @@ export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
           <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
             <div className="flex items-center gap-3">
               <Link
-                to="/active-wallets"
+                to="/active-wallets/"
                 className="flex items-center gap-3"
                 onClick={() => setDrawerOpen(false)}
               >

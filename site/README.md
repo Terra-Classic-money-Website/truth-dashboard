@@ -1,5 +1,9 @@
 # React + TypeScript + Vite
 
+## Dashboard URLs and search
+
+Dashboard routes use normal URLs; links using the earlier `/#/…` format are translated to the corresponding URL. `src/page-metadata.json` is the source for each dashboard’s canonical URL, title and description. The production build generates a separate HTML entry for each route and creates `dist/sitemap.xml` from the same list. When adding a dashboard, add its route and metadata, then run `npm run build` and `npm run test:routes`.
+
 ## Validator activity on Agora
 
 The Governance navigation includes `/#/governance/agora`. It measures public discussion on `agora.terra-classic.io` using an offline snapshot of the current bonded, non-jailed `columbus-5` validator set. The current capture covers all 246 public directory entries/profiles and all 172 topics discoverable through the public latest list; 170 community topics remain after excluding system and site-feedback topics.

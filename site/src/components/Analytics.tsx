@@ -54,8 +54,8 @@ export default function Analytics({ open, onClose }: { open: boolean; onClose: (
       document.head.appendChild(script);
       initialized.current = true;
     }
-    const path = location.pathname === "/" ? "/active-wallets" : location.pathname;
-    const pageLocation = `${window.location.origin}/#${path}`;
+    const path = location.pathname === "/" ? "/active-wallets/" : `${location.pathname.replace(/\/+$/, "")}/`;
+    const pageLocation = `${window.location.origin}${path}`;
     if (previous.current === pageLocation) return;
     google.gtag?.("event", "page_view", {
       page_location: pageLocation,

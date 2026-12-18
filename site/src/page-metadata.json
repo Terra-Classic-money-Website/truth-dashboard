@@ -1,0 +1,13 @@
+[
+  {"path":"/active-wallets/","title":"Terra Classic Monthly Active Wallets | Truth Dashboard","description":"Explore monthly active Terra Classic wallets based on transaction senders and recipients, with historical trends and research methodology."},
+  {"path":"/volume/","title":"LUNC Historical Trading Volume | Truth Dashboard","description":"Explore historical LUNC 24-hour trading volume in US dollars using CoinGecko market data."},
+  {"path":"/dex-volume/","title":"Terra Classic DEX Trading Volume | Truth Dashboard","description":"Explore historical daily and monthly LUNC trading volume across Terra Classic DEXes and on-chain venues."},
+  {"path":"/cmc-most-viewed-rank/","title":"Terra Classic Most Viewed Rank History | Truth Dashboard","description":"Explore Terra Classic's historical position in CoinMarketCap's Most Viewed list, reconstructed from archived snapshots."},
+  {"path":"/cmc-ranking/","title":"Terra Classic CoinMarketCap Ranking History | Truth Dashboard","description":"Explore Terra Classic's observed CoinMarketCap market-cap ranking using archived snapshots and a current reference."},
+  {"path":"/staking-apr/","title":"LUNC Staking APR History | Truth Dashboard","description":"Explore historical Terra Classic staking APR readings reconstructed from Validator Info archive snapshots."},
+  {"path":"/community-pool/","title":"Terra Classic Community Pool Spending | Truth Dashboard","description":"Explore historical Terra Classic community pool balances, spending intervals and mapped expenditures."},
+  {"path":"/governance/participation/","title":"Terra Classic Governance Participation | Truth Dashboard","description":"Explore Terra Classic governance participation and voting patterns from an offline validator.info snapshot."},
+  {"path":"/governance/validators/","title":"Terra Classic Validators | Truth Dashboard","description":"Explore the active Terra Classic validator set and participation insights from an offline validator.info snapshot."},
+  {"path":"/governance/proposals/","title":"Terra Classic Governance Proposals | Truth Dashboard","description":"Explore Terra Classic governance proposals that entered voting since May 2022, based on an offline snapshot."},
+  {"path":"/governance/agora/","title":"Terra Classic Validator Activity on Agora | Truth Dashboard","description":"Explore validator participation in public Terra Classic Agora discussions and the voting power represented in a research snapshot."}
+]
