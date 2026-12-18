@@ -59,7 +59,7 @@ function NavLinks({
   );
 }
 
-export default function AppLayout() {
+export default function AppLayout({ onPrivacy }: { onPrivacy: () => void }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") {
@@ -196,6 +196,7 @@ export default function AppLayout() {
           </div>
         </nav>
         <div className="px-6 py-5 border-t border-slate-800 text-xs text-slate-500 space-y-3">
+          <button type="button" onClick={onPrivacy} className="underline underline-offset-2">Analytics settings</button>
           <p>
             All rights reserved @ Terra-Classic.money 2026 - Designed and
             developed by{" "}
@@ -411,6 +412,7 @@ export default function AppLayout() {
             </div>
           </nav>
           <div className="border-t border-slate-800 px-5 py-4 text-2xs text-slate-500">
+            <button type="button" onClick={onPrivacy} className="block mb-3 underline underline-offset-2">Analytics settings</button>
             All rights reserved @ Terra-Classic.money 2026 - Designed and
             developed by{" "}
             <a

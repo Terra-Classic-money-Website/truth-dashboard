@@ -1,3 +1,5 @@
+import { useState } from "react";
+import Analytics from "./components/Analytics";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./components/AppLayout";
 import ActiveWallets from "./pages/ActiveWallets";
@@ -13,9 +15,12 @@ import CmcRanking from "./pages/CmcRanking";
 import StakingApr from "./pages/StakingApr";
 
 function App() {
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   return (
+    <>
+    <Analytics open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<AppLayout onPrivacy={() => setPrivacyOpen(true)} />}>
         <Route index element={<Navigate to="/active-wallets" replace />} />
         <Route path="/active-wallets" element={<ActiveWallets />} />
         <Route path="/volume" element={<Volume />} />
@@ -34,6 +39,7 @@ function App() {
         <Route path="*" element={<Navigate to="/active-wallets" replace />} />
       </Route>
     </Routes>
+    </>
   );
 }
 

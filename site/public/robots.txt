@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://truth.terra-classic.money/sitemap.xml
