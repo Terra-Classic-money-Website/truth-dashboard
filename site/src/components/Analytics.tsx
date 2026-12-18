@@ -35,7 +35,11 @@ export default function Analytics({ open, onClose }: { open: boolean; onClose: (
     const google = window as GoogleWindow;
     if (!initialized.current) {
       google.dataLayer = google.dataLayer || [];
-      google.gtag = (...args: unknown[]) => { google.dataLayer?.push(args); };
+      // Google tag expects the arguments object, not an array of arguments.
+      google.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        google.dataLayer?.push(arguments);
+      };
       google.gtag("consent", "default", {
         analytics_storage: "granted", ad_storage: "denied",
         ad_user_data: "denied", ad_personalization: "denied",
