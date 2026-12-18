@@ -18,7 +18,7 @@ function clearAnalyticsCookies() {
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.trim().split("=")[0];
     if (!/^_ga(?:_|$)/.test(name)) continue;
-    for (const domain of ["", `; domain=${location.hostname}`, "; domain=.terra-classic.money"]) {
+    for (const domain of ["", `; domain=${location.hostname}`]) {
       document.cookie = `${name}=; max-age=0; path=/${domain}; SameSite=Lax`;
     }
   }
@@ -45,7 +45,9 @@ export default function Analytics({ open, onClose }: { open: boolean; onClose: (
         ad_user_data: "denied", ad_personalization: "denied",
       });
       google.gtag("js", new Date());
-      google.gtag("config", measurementId, { send_page_view: false, allow_google_signals: false });
+      google.gtag("config", measurementId, {
+        send_page_view: false, allow_google_signals: false, cookie_domain: window.location.hostname,
+      });
       const script = document.createElement("script");
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
